@@ -1,0 +1,1 @@
+</main><footer class="site-footer">Convention Connect · Convention Centre Booking and Management System</footer><script src="<?=e(BASE_URL)?>/assets/app.js"></script></body></html>

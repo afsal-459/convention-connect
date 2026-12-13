@@ -1,0 +1,8 @@
+<?php
+declare(strict_types=1); require_once __DIR__.'/config/config.php'; verify_csrf(); $errors=[];
+if($_SERVER['REQUEST_METHOD']==='POST'){ $name=trim($_POST['name']??''); $email=strtolower(trim($_POST['email']??'')); $password=$_POST['password']??''; $role=$_POST['role']??'customer';
+if($name==='' || !filter_var($email,FILTER_VALIDATE_EMAIL) || strlen($password)<8 || !in_array($role,['customer','manager'],true)) $errors[]='Enter valid details. Password must be at least 8 characters.';
+if(!$errors){ try{$q=db()->prepare('INSERT INTO users(name,email,password,role) VALUES(?,?,?,?)');$q->execute([$name,$email,password_hash($password,PASSWORD_DEFAULT),$role]);flash('Account created. Please log in.');redirect('login.php');}catch(PDOException $e){$errors[]='Email already registered or account could not be created.';} } }
+require __DIR__.'/includes/header.php'; ?>
+<section class="auth-card"><h1>Create account</h1><?php foreach($errors as $err): ?><div class="alert error"><?=e($err)?></div><?php endforeach; ?><form method="post"><input type="hidden" name="csrf" value="<?=e(csrf_token())?>"><label>Name<input name="name" required maxlength="120"></label><label>Email<input type="email" name="email" required></label><label>Password<input type="password" name="password" minlength="8" required></label><label>Account type<select name="role"><option value="customer">Customer</option><option value="manager">Convention manager</option></select></label><button class="btn">Register</button></form><p>Already registered? <a href="<?=e(BASE_URL)?>/login.php">Log in</a></p></section>
+<?php require __DIR__.'/includes/footer.php'; ?>

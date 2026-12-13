@@ -1,0 +1,5 @@
+<?php
+declare(strict_types=1);require_once __DIR__.'/config/config.php';$id=(int)($_GET['id']??0);$q=db()->prepare('SELECT c.*,u.name AS manager_name FROM conventions c JOIN users u ON u.id=c.manager_id WHERE c.id=? AND c.active=1');$q->execute([$id]);$venue=$q->fetch();if(!$venue){http_response_code(404);exit('Venue not found.');}
+require __DIR__.'/includes/header.php';?>
+<section class="venue-detail"><img class="venue-cover" src="<?=e(image_url($venue['image']??null))?>" alt="<?=e($venue['name'])?>"><div><p class="eyebrow">Convention centre</p><h1><?=e($venue['name'])?></h1><p><?=e($venue['location'])?></p><p><?=nl2br(e($venue['description']??''))?></p><p><strong>Capacity:</strong> <?=e((string)$venue['capacity'])?> <strong>Daily price:</strong> <?=money($venue['price'])?></p><p><strong>Facilities:</strong> <?=e($venue['facilities']??'Not specified')?></p><p>Managed by <?=e($venue['manager_name'])?></p><a class="btn" href="<?=e(BASE_URL)?>/customer/book.php?venue_id=<?=$id?>">Request booking</a></div></section>
+<?php require __DIR__.'/includes/footer.php'; ?>

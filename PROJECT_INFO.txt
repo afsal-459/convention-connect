@@ -1,0 +1,5 @@
+Convention Connect
+Academic project: Web-Based Convention Centre Booking and Management System
+Stack: PHP, MySQL, HTML, CSS, JavaScript
+Roles: Administrator, Convention Manager, Customer
+This is a reconstructed starter project based on earlier requirements, not the lost original source code.

@@ -1,0 +1,2 @@
+<?php
+require_once __DIR__.'/config/config.php'; require_login(); $role=current_user()['role']; if($role==='admin') redirect('admin/index.php'); if($role==='manager') redirect('manager/index.php'); redirect('customer/index.php');

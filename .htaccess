@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^(\.env|PROJECT_INFO\.txt)$">
+  Require all denied
+</FilesMatch>
